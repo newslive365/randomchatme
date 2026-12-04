@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RandomChatMe — Anonymous Text Chat</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <h1>RandomChatMe</h1>
+      <p class="sub">Random strangers se anonymous text chat. No camera, no signup.</p>
+
+      <label class="field">
+        <span>Interest (optional)</span>
+        <input id="interest" type="text" maxlength="30" placeholder="jaise: music, gaming, movies">
+      </label>
+
+      <div class="rules">
+        <h2>Rules of the room</h2>
+        <ul>
+          <li>Aap 18 saal ya usse zyada ke ho</li>
+          <li>Nudity, sexual content, hate speech ya harassment allowed nahi hai</li>
+          <li>Kabhi apni personal info share mat karo (phone, email, social handle)</li>
+          <li>Rule todne waalon ko report karo — violators ban ho jayenge</li>
+        </ul>
+        <label class="agree">
+          <input type="checkbox" id="agree">
+          Main 18+ hoon aur in rules ko follow karunga
+        </label>
+      </div>
+
+      <button id="startBtn" disabled>Start</button>
+      <p class="note">Start karke aap <a href="#" id="termsLink">Terms</a> accept karte ho.</p>
+    </div>
+  </main>
+
+  <script>
+    const agree = document.getElementById('agree');
+    const startBtn = document.getElementById('startBtn');
+    agree.addEventListener('change', () => { startBtn.disabled = !agree.checked; });
+
+    startBtn.addEventListener('click', () => {
+      const interest = document.getElementById('interest').value.trim();
+      sessionStorage.setItem('rc_agreed', '1');
+      sessionStorage.setItem('rc_interest', interest);
+      window.location.href = 'chat.html';
+    });
+
+    document.getElementById('termsLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Terms: 18+ only. No nudity/hate/harassment. Personal info share na karein. Rule todne par ban.');
+    });
+  </script>
+</body>
+</html>

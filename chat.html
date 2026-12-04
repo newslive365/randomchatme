@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat — RandomChatMe</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="chat-wrap">
+    <header class="chat-header">
+      <span id="statusText">Connecting…</span>
+      <div class="actions">
+        <button id="skipBtn">Skip</button>
+        <button id="reportBtn" class="danger">Report</button>
+      </div>
+    </header>
+
+    <div id="messages" class="messages"></div>
+
+    <form id="composer" class="composer">
+      <input id="msgInput" type="text" maxlength="1000" placeholder="Message type karo…" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </main>
+
+  <div id="reportModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Report this chat</h3>
+      <p>Kya hua, bata do (optional):</p>
+      <textarea id="reportReason" maxlength="200" rows="3"></textarea>
+      <div class="modal-actions">
+        <button id="reportCancel">Cancel</button>
+        <button id="reportSend" class="danger">Report bhejein</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
